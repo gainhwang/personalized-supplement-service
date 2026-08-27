@@ -1,0 +1,152 @@
+:root {
+  --color-primary: #171717;
+  --color-primary-dark: #000000;
+  --color-primary-light: #efffc4;
+  --color-secondary: #6857ff;
+  --color-accent: #dcff43;
+  --color-text-primary: #171717;
+  --color-text-secondary: #62626d;
+  --color-text-muted: #9898a4;
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f7f7fb;
+  --color-bg-tertiary: #eeeeF4;
+  --color-border: #dedee7;
+  --color-border-hover: #bdbdca;
+  --color-success: #0F6E56;
+  --color-success-light: #E1F5EE;
+  --color-warning: #854F0B;
+  --color-warning-light: #FAEEDA;
+  --color-danger: #dc2626;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --shadow-sm: 0 3px 0 rgba(20, 20, 24, 0.08);
+  --shadow-md: 0 10px 0 rgba(20, 20, 24, 0.10);
+  --shadow-lg: 0 18px 0 rgba(20, 20, 24, 0.12);
+  --font-sans: Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --transition: all 0.2s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background: var(--color-bg-secondary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.logo-copy strong {
+  font-family: var(--font-display) !important;
+  word-break: keep-all;
+}
+
+::selection { background: #dfe9e2; color: var(--color-primary-dark); }
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  border: none;
+  outline: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* 스크롤바 */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-tertiary); }
+::-webkit-scrollbar-thumb { background: var(--color-border-hover); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+/* 애니메이션 */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.fade-in-up  { animation: fadeInUp  0.4s ease both; }
+.fade-in     { animation: fadeIn    0.3s ease both; }
+
+/* 공통 버튼 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 700;
+  transition: var(--transition);
+}
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-accent);
+  border: 1.5px solid var(--color-primary);
+}
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+}
+.btn-outline:hover {
+  background: var(--color-primary-light);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: 1.5px solid var(--color-border);
+}
+.btn-ghost:hover {
+  background: var(--color-bg-tertiary);
+  border-color: var(--color-border-hover);
+}
+
+/* 배지 */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.badge-blue   { background: #E6F1FB; color: #185FA5; }
+.badge-teal   { background: #dcff43; color: #171717; }
+.badge-amber  { background: #FAEEDA; color: #854F0B; }
+.badge-purple { background: #EEEDFE; color: #534AB7; }
+.badge-pink   { background: #FBEAF0; color: #993556; }
+.badge-gray   { background: #F1EFE8; color: #5F5E5A; }
